@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Smart B.Tech Student Academic Portal</title>
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+  <!-- ============================================================
+       🧭 GLASSMORPHISM NAVBAR
+       ============================================================ -->
+  <nav class="glass-navbar" role="navigation" aria-label="Main navigation">
+    <a href="dashboard.html" class="navbar-brand">
+      <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
+      <span class="brand-text">B.Tech Portal</span>
+    </a>
+
+    <ul class="navbar-nav" id="navbarNav">
+      <li class="nav-item">
+        <a href="dashboard.html" class="nav-link active" aria-current="page">
+          <i class="fas fa-th-large"></i> <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="student-management.html" class="nav-link">
+          <i class="fas fa-users"></i> <span>Students</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="marks-management.html" class="nav-link">
+          <i class="fas fa-file-alt"></i> <span>Marks</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="charts.html" class="nav-link">
+          <i class="fas fa-chart-bar"></i> <span>Charts</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="search-system.html" class="nav-link">
+          <i class="fas fa-search"></i> <span>Search</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="navbar-actions">
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+      </button>
+      <a href="login.html" class="btn btn-ghost btn-sm">
+        <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       📄 PAGE WRAPPER
+       ============================================================ -->
+  <div class="page-wrapper">
+    <!-- Page Header -->
+    <header class="page-header" data-aos="fade-down">
+      <div class="header-content">
+        <p class="eyebrow">Academic Dashboard</p>
+        <h1>Smart B.Tech Student Academic Portal</h1>
+      </div>
+      <div class="header-actions">
+        <a href="student-management.html" class="btn btn-secondary btn-sm">
+          <i class="fas fa-arrow-right"></i> Manage Students
+        </a>
+      </div>
+    </header>
+
+    <!-- Skeleton Loading -->
+    <div id="skeletonLoader" class="skeleton-loader">
+      <div class="stats-grid">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </div>
+      <div class="content-grid" style="margin-top:16px">
+        <div class="skeleton skeleton-card" style="height:200px"></div>
+        <div class="skeleton skeleton-card" style="height:200px"></div>
+      </div>
+    </div>
+
+    <!-- Main Dashboard Content -->
+    <main id="dashboardContent" class="dashboard-content" style="display:none">
+      <!-- Stats Grid -->
+      <section class="stats-grid" data-aos="fade-up" data-aos-delay="100">
+        <article class="stat-card" data-aos="zoom-in" data-aos-delay="100">
+          <div class="icon-wrap blue">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-info">
+            <p class="stat-label">Total Students</p>
+            <h2 class="stat-value" id="totalStudents">
+              <span class="counter" data-target="0">0</span>
+            </h2>
+          </div>
+        </article>
+
+        <article class="stat-card" data-aos="zoom-in" data-aos-delay="150">
+          <div class="icon-wrap green">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <div class="stat-info">
+            <p class="stat-label">Average SGPA</p>
+            <h2 class="stat-value" id="averageSGPA">0.00</h2>
+          </div>
+        </article>
+
+        <article class="stat-card" data-aos="zoom-in" data-aos-delay="200">
+          <div class="icon-wrap purple">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div class="stat-info">
+            <p class="stat-label">Average CGPA</p>
+            <h2 class="stat-value" id="averageCGPA">0.00</h2>
+          </div>
+        </article>
+
+        <article class="stat-card" data-aos="zoom-in" data-aos-delay="250">
+          <div class="icon-wrap red">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+          <div class="stat-info">
+            <p class="stat-label">Students with Backlogs</p>
+            <h2 class="stat-value" id="backlogCount">0</h2>
+          </div>
+        </article>
+
+        <article class="stat-card" data-aos="zoom-in" data-aos-delay="300">
+          <div class="icon-wrap gold">
+            <i class="fas fa-briefcase"></i>
+          </div>
+          <div class="stat-info">
+            <p class="stat-label">Placement Eligible</p>
+            <h2 class="stat-value" id="placementEligible">0</h2>
+          </div>
+        </article>
+
+        <article class="stat-card" data-aos="zoom-in" data-aos-delay="350">
+          <div class="icon-wrap orange">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <div class="stat-info">
+            <p class="stat-label">Attendance %</p>
+            <h2 class="stat-value" id="attendanceAverage">0%</h2>
+          </div>
+        </article>
+      </section>
+
+      <!-- Content Grid: Recent Results + Upcoming Exams -->
+      <section class="content-grid" data-aos="fade-up" data-aos-delay="200">
+        <article class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Recent Results</h3>
+            <span class="badge badge-primary"><i class="fas fa-sync-alt"></i> Latest updates</span>
+          </div>
+          <div id="recentResults" class="activity-list">
+            <div class="activity-item">Loading results...</div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Upcoming Exams</h3>
+          </div>
+          <div class="activity-list">
+            <div class="activity-item" data-aos="fade-left" data-aos-delay="100">
+              <i class="fas fa-calendar-alt" style="color:var(--primary-500);margin-right:8px"></i>
+              Mid Semester Exam - 15 Aug 2026
+            </div>
+            <div class="activity-item" data-aos="fade-left" data-aos-delay="200">
+              <i class="fas fa-flask" style="color:var(--primary-500);margin-right:8px"></i>
+              Lab Assessment - 22 Aug 2026
+            </div>
+            <div class="activity-item" data-aos="fade-left" data-aos-delay="300">
+              <i class="fas fa-book" style="color:var(--primary-500);margin-right:8px"></i>
+              End Semester Review - 05 Sep 2026
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Content Grid: Notifications + Quick Actions -->
+      <section class="content-grid" data-aos="fade-up" data-aos-delay="300">
+        <article class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Recent Notifications</h3>
+            <span class="badge badge-warning"><i class="fas fa-bell"></i> New</span>
+          </div>
+          <div id="notificationsList" class="activity-list">
+            <div class="activity-item">No recent notifications.</div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Quick Actions</h3>
+          </div>
+          <div class="action-list">
+            <a href="student-management.html" class="action-btn" data-aos="fade-left" data-aos-delay="100">
+              <i class="fas fa-user-plus"></i> Add Student
+            </a>
+            <a href="marks-management.html" class="action-btn" data-aos="fade-left" data-aos-delay="200">
+              <i class="fas fa-file-alt"></i> Publish Results
+            </a>
+            <a href="charts.html" class="action-btn" data-aos="fade-left" data-aos-delay="300">
+              <i class="fas fa-chart-bar"></i> View Charts
+            </a>
+            <a href="result-card.html" class="action-btn" data-aos="fade-left" data-aos-delay="400">
+              <i class="fas fa-id-card"></i> Generate Result Card
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Progress Bars Section -->
+      <section class="panel" data-aos="fade-up" data-aos-delay="400" style="margin-top:var(--space-4)">
+        <div class="panel-header">
+          <h3 class="panel-title">Academic Performance Overview</h3>
+        </div>
+        <div class="progress-grid">
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>Overall Pass Rate</span>
+              <strong id="passRate">0%</strong>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="passRateBar" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>Placement Eligibility</span>
+              <strong id="placementRate">0%</strong>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill fill-purple" id="placementRateBar" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>Average Attendance</span>
+              <strong id="attendanceRate">0%</strong>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill fill-green" id="attendanceRateBar" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================================================
+       🦶 FOOTER
+       ============================================================ -->
+  <footer class="app-footer" data-aos="fade-up">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3><i class="fas fa-graduation-cap"></i> B.Tech Portal</h3>
+        <p>Smart B.Tech Student Academic Portal — A comprehensive solution for managing student records, results, and academic performance.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="student-management.html">Students</a></li>
+          <li><a href="marks-management.html">Marks</a></li>
+          <li><a href="charts.html">Analytics</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="result-card.html">Result Card</a></li>
+          <li><a href="search-system.html">Search</a></li>
+          <li><a href="qr-code.html">QR Code</a></li>
+          <li><a href="pdf-export.html">PDF Export</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="firebase.html">Firebase Setup</a></li>
+          <li><a href="print-result.html">Print</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; <span id="currentYear">2026</span> Smart B.Tech Student Portal. All rights reserved. Built with <i class="fas fa-heart" style="color:#dc2626"></i> for education.
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/portal.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

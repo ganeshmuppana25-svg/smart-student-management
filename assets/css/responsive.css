@@ -1,0 +1,19 @@
+:root {
+  --bg: #f4f8ff;
+  --surface: #ffffff;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+}
+
+@media (max-width: 992px) {
+  .page-wrapper { padding: 16px; }
+  .topbar { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+@media (max-width: 576px) {
+  .topbar h1 { font-size: 1.15rem; }
+  .panel, .report-card { padding: 14px; }
+  .btn { width: 100%; margin-bottom: 8px; }
+}

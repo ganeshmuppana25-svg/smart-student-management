@@ -1,0 +1,121 @@
+/* ============================================================
+   📄 PDF EXPORT PAGE
+   ============================================================ */
+
+.pdf-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.card-panel .report-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  background: var(--surface);
+}
+
+.pdf-layout .report-card .report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--primary-100);
+}
+
+.pdf-layout .report-card .report-header h3 {
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  color: var(--primary-600);
+  margin: 0;
+}
+
+.pdf-layout .report-card .report-header p {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  margin: 2px 0 0;
+}
+
+.pdf-layout .report-card .logo-box {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--gradient-primary);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.pdf-layout .report-card .student-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.pdf-layout .report-card .student-info-grid p {
+  margin: 4px 0;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.pdf-layout .report-card .marks-table {
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.pdf-layout .report-card .marks-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.pdf-layout .report-card .marks-row:last-child { border-bottom: none; }
+
+.pdf-layout .report-card .marks-row.heading {
+  background: var(--primary-50);
+  font-weight: 700;
+  color: var(--primary-700);
+}
+
+.pdf-layout .report-card .summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+.pdf-layout .report-card .summary-box {
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  text-align: center;
+}
+
+.pdf-layout .report-card .summary-box p {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pdf-layout .report-card .summary-box h4 {
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .pdf-layout { grid-template-columns: 1fr; }
+  .pdf-layout .report-card .summary-grid { grid-template-columns: 1fr 1fr; }
+  .pdf-layout .report-card .student-info-grid { grid-template-columns: 1fr; }
+}

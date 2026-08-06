@@ -1,0 +1,30 @@
+/* ============================================================
+   📊 CHARTS PAGE
+   ============================================================ */
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.charts-grid .panel {
+  transition: all var(--transition-base);
+}
+
+.charts-grid .panel:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.charts-grid canvas {
+  max-width: 100%;
+  max-height: 300px;
+}
+
+@media (max-width: 768px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}

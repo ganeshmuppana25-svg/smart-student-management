@@ -1,0 +1,39 @@
+/* ============================================================
+   🔥 FIREBASE SETUP PAGE
+   ============================================================ */
+
+.firebase-card {
+  max-width: 800px;
+  margin: var(--space-4) auto 0;
+}
+
+.firebase-card .grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.firebase-card .stat-card {
+  cursor: default;
+  padding: var(--space-4);
+}
+
+.firebase-card .alert {
+  background: var(--primary-50);
+  color: var(--primary-700);
+  border: 1px solid var(--primary-200);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+}
+
+[data-theme="dark"] .firebase-card .alert {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--primary-400);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+@media (max-width: 768px) {
+  .firebase-card .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

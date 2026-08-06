@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Smart B.Tech Student Academic Portal</title>
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/login.css" />
+</head>
+<body>
+  <!-- ============================================================
+       🎨 SPLIT LAYOUT LOGIN PAGE
+       ============================================================ -->
+  <div class="login-wrapper">
+    <!-- Left: Hero / Brand Section -->
+    <aside class="login-hero" data-aos="fade-right" data-aos-duration="800">
+      <div class="hero-bg-animated"></div>
+      <div class="hero-content">
+        <div class="hero-badge" data-aos="zoom-in" data-aos-delay="200">
+          <i class="fas fa-university"></i>
+        </div>
+        <h1 data-aos="fade-up" data-aos-delay="300">Smart B.Tech<br/>Student Portal</h1>
+        <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="400">
+          Your all-in-one academic management platform. Track results, manage students, and monitor performance with ease.
+        </p>
+        <div class="hero-features" data-aos="fade-up" data-aos-delay="500">
+          <div class="hero-feature">
+            <i class="fas fa-chart-line"></i>
+            <span>Real-time Analytics</span>
+          </div>
+          <div class="hero-feature">
+            <i class="fas fa-users"></i>
+            <span>Student Management</span>
+          </div>
+          <div class="hero-feature">
+            <i class="fas fa-shield-alt"></i>
+            <span>Secure Access</span>
+          </div>
+        </div>
+        <!-- Floating shapes decoration -->
+        <div class="hero-shape shape-1"></div>
+        <div class="hero-shape shape-2"></div>
+        <div class="hero-shape shape-3"></div>
+      </div>
+    </aside>
+
+    <!-- Right: Login Form -->
+    <main class="login-main" data-aos="fade-left" data-aos-duration="800">
+      <div class="login-form-container">
+        <!-- Theme Toggle -->
+        <div class="login-top-actions">
+          <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+
+        <!-- Form Header -->
+        <div class="login-header" data-aos="fade-up" data-aos-delay="200">
+          <h2>Welcome Back</h2>
+          <p>Sign in to access your academic dashboard</p>
+        </div>
+
+        <!-- Role Switcher -->
+        <div class="role-switch" role="tablist" aria-label="Portal role selector" data-aos="fade-up" data-aos-delay="250">
+          <button type="button" class="role-btn active" data-role="student" role="tab" aria-selected="true">
+            <i class="fas fa-user-graduate"></i> Student
+          </button>
+          <button type="button" class="role-btn" data-role="admin" role="tab" aria-selected="false">
+            <i class="fas fa-user-tie"></i> Admin
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate data-aos="fade-up" data-aos-delay="300">
+          <!-- Email / Student ID -->
+          <div class="floating-group">
+            <div class="form-input-group">
+              <span class="input-icon"><i class="fas fa-user"></i></span>
+              <input
+                type="text"
+                id="email"
+                class="form-input"
+                placeholder=" "
+                autocomplete="username"
+                required
+                aria-label="Student ID or Email"
+              />
+              <span class="floating-label">Student ID or Email</span>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="floating-group">
+            <div class="form-input-group">
+              <span class="input-icon"><i class="fas fa-lock"></i></span>
+              <input
+                type="password"
+                id="password"
+                class="form-input"
+                placeholder=" "
+                autocomplete="current-password"
+                required
+                aria-label="Password"
+              />
+              <span class="floating-label">Password</span>
+              <button type="button" class="input-toggle" id="togglePassword" aria-label="Show password" tabindex="-1">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Form Options -->
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" class="checkbox-input" />
+              <span class="checkbox-custom"></span>
+              <span class="checkbox-text">Remember me</span>
+            </label>
+            <a href="#" id="forgotPasswordLink" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginBtn">
+            <span class="btn-text">Sign In</span>
+            <span class="spinner" style="display:none"></span>
+          </button>
+
+          <!-- Message Box -->
+          <div id="messageBox" class="alert d-none" role="alert"></div>
+        </form>
+
+        <!-- Demo Credentials -->
+        <div class="demo-credentials" data-aos="fade-up" data-aos-delay="350">
+          <div class="credentials-trigger">
+            <i class="fas fa-key"></i> Demo Credentials
+          </div>
+          <div class="credentials-content">
+            <p><strong>Student:</strong> STU1001 / student123</p>
+            <p><strong>Admin:</strong> admin@college.edu / admin123</p>
+          </div>
+        </div>
+
+        <!-- Footer Nav -->
+        <div class="login-footer-nav" data-aos="fade-up" data-aos-delay="400">
+          <a href="dashboard.html" class="btn btn-secondary btn-sm">
+            <i class="fas fa-arrow-right"></i> Skip to Dashboard
+          </a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Back to Top -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/portal.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

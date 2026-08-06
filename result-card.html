@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Result Card | Smart B.Tech Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/result-card.css" />
+</head>
+<body>
+  <nav class="glass-navbar" role="navigation" aria-label="Main navigation">
+    <a href="dashboard.html" class="navbar-brand">
+      <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
+      <span class="brand-text">B.Tech Portal</span>
+    </a>
+    <ul class="navbar-nav" id="navbarNav">
+      <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+      <li class="nav-item"><a href="student-management.html" class="nav-link"><i class="fas fa-users"></i> <span>Students</span></a></li>
+      <li class="nav-item"><a href="marks-management.html" class="nav-link"><i class="fas fa-file-alt"></i> <span>Marks</span></a></li>
+      <li class="nav-item"><a href="charts.html" class="nav-link"><i class="fas fa-chart-bar"></i> <span>Charts</span></a></li>
+      <li class="nav-item"><a href="search-system.html" class="nav-link"><i class="fas fa-search"></i> <span>Search</span></a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+      <a href="login.html" class="btn btn-ghost btn-sm"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <header class="page-header" data-aos="fade-down">
+      <div class="header-content">
+        <p class="eyebrow">Result Card</p>
+        <h1>Professional B.Tech student report card</h1>
+      </div>
+      <div class="header-actions">
+        <a href="dashboard.html" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-left"></i> Dashboard</a>
+      </div>
+    </header>
+
+    <main class="result-layout" data-aos="fade-up">
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Generate Result Card</h2>
+        </div>
+
+        <div class="form-group">
+          <label for="studentSelect" class="form-label">Select Student</label>
+          <select id="studentSelect" class="form-select"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="schoolName" class="form-label">School / College Name</label>
+          <input type="text" id="schoolName" class="form-input" value="Bright Future College" />
+        </div>
+
+        <button id="generateCardBtn" class="btn btn-primary"><i class="fas fa-id-card"></i> Generate Card</button>
+      </section>
+
+      <section class="panel card-preview">
+        <div id="reportCard" class="report-card">
+          <div class="report-header">
+            <div>
+              <h3 id="schoolTitle">Bright Future College</h3>
+              <p>Student Academic Report</p>
+            </div>
+            <div class="logo-box">BFS</div>
+          </div>
+
+          <div class="student-info-grid">
+            <div>
+              <p><strong>Name:</strong> <span id="studentName">--</span></p>
+              <p><strong>Student ID:</strong> <span id="studentId">--</span></p>
+              <p><strong>Roll Number:</strong> <span id="studentRoll">--</span></p>
+            </div>
+            <div>
+              <p><strong>Class:</strong> <span id="studentClass">--</span></p>
+              <p><strong>Semester:</strong> <span id="studentSemester">--</span></p>
+              <p><strong>Attendance:</strong> <span id="studentAttendance">--</span></p>
+            </div>
+          </div>
+
+          <div class="marks-table">
+            <div class="marks-row heading">
+              <span>Subject</span>
+              <span>Marks</span>
+            </div>
+            <div class="marks-row">
+              <span>Java</span>
+              <span id="javaMarks">--</span>
+            </div>
+            <div class="marks-row">
+              <span>ADS</span>
+              <span id="adsMarks">--</span>
+            </div>
+            <div class="marks-row">
+              <span>Python</span>
+              <span id="pythonMarks">--</span>
+            </div>
+            <div class="marks-row">
+              <span>DBMS</span>
+              <span id="dbmsMarks">--</span>
+            </div>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-box">
+              <p>Total</p>
+              <h4 id="totalResult">--</h4>
+            </div>
+            <div class="summary-box">
+              <p>Percentage</p>
+              <h4 id="percentageResult">--</h4>
+            </div>
+            <div class="summary-box">
+              <p>Grade</p>
+              <h4 id="gradeResult">--</h4>
+            </div>
+            <div class="summary-box">
+              <p>Status</p>
+              <h4 id="statusResult">--</h4>
+            </div>
+          </div>
+
+          <div class="signatures">
+            <div>
+              <p>Teacher Signature</p>
+              <div class="signature-line"></div>
+            </div>
+            <div>
+              <p>Principal Signature</p>
+              <div class="signature-line"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3><i class="fas fa-graduation-cap"></i> B.Tech Portal</h3>
+        <p>Smart B.Tech Student Academic Portal — A comprehensive solution for managing student records, results, and academic performance.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="student-management.html">Students</a></li>
+          <li><a href="marks-management.html">Marks</a></li>
+          <li><a href="charts.html">Analytics</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="result-card.html">Result Card</a></li>
+          <li><a href="search-system.html">Search</a></li>
+          <li><a href="qr-code.html">QR Code</a></li>
+          <li><a href="pdf-export.html">PDF Export</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="firebase.html">Firebase Setup</a></li>
+          <li><a href="print-result.html">Print</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Smart B.Tech Student Portal. All rights reserved.</div>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/portal.js"></script>
+  <script src="assets/js/result-card.js"></script>
+</body>
+</html>

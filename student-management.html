@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management | Smart B.Tech Student Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/design-system.css" />
+  <link rel="stylesheet" href="assets/css/student-management.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="glass-navbar" role="navigation" aria-label="Main navigation">
+    <a href="dashboard.html" class="navbar-brand">
+      <span class="brand-icon"><i class="fas fa-graduation-cap"></i></span>
+      <span class="brand-text">B.Tech Portal</span>
+    </a>
+    <ul class="navbar-nav" id="navbarNav">
+      <li class="nav-item"><a href="dashboard.html" class="nav-link"><i class="fas fa-th-large"></i> <span>Dashboard</span></a></li>
+      <li class="nav-item"><a href="student-management.html" class="nav-link active" aria-current="page"><i class="fas fa-users"></i> <span>Students</span></a></li>
+      <li class="nav-item"><a href="marks-management.html" class="nav-link"><i class="fas fa-file-alt"></i> <span>Marks</span></a></li>
+      <li class="nav-item"><a href="charts.html" class="nav-link"><i class="fas fa-chart-bar"></i> <span>Charts</span></a></li>
+      <li class="nav-item"><a href="search-system.html" class="nav-link"><i class="fas fa-search"></i> <span>Search</span></a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+      <a href="login.html" class="btn btn-ghost btn-sm"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <!-- Page Header -->
+    <header class="page-header" data-aos="fade-down">
+      <div class="header-content">
+        <p class="eyebrow">Student Management</p>
+        <h1>Register and manage B.Tech student profiles</h1>
+      </div>
+      <div class="header-actions">
+        <a href="dashboard.html" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-left"></i> Dashboard</a>
+      </div>
+    </header>
+
+    <!-- Management Layout -->
+    <main class="management-layout">
+      <!-- Form Panel -->
+      <section class="panel form-panel" data-aos="fade-right">
+        <div class="panel-header">
+          <h2 class="panel-title">Student Registration</h2>
+          <span class="badge badge-primary">Auto ID</span>
+        </div>
+
+        <form id="studentForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="studentId" class="form-label">Student ID</label>
+              <input type="text" id="studentId" class="form-input" readonly />
+            </div>
+            <div class="form-group">
+              <label for="name" class="form-label">Full Name <span class="required">*</span></label>
+              <input type="text" id="name" class="form-input" placeholder="Enter full name" required />
+            </div>
+            <div class="form-group">
+              <label for="rollNumber" class="form-label">Roll Number <span class="required">*</span></label>
+              <input type="text" id="rollNumber" class="form-input" placeholder="Enter roll number" required />
+            </div>
+            <div class="form-group">
+              <label for="gender" class="form-label">Gender <span class="required">*</span></label>
+              <select id="gender" class="form-select" required>
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="dob" class="form-label">Date of Birth <span class="required">*</span></label>
+              <input type="date" id="dob" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label for="phone" class="form-label">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="phone" class="form-input" placeholder="Enter phone number" required />
+            </div>
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+              <input type="email" id="email" class="form-input" placeholder="student@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="className" class="form-label">Department / Program <span class="required">*</span></label>
+              <input type="text" id="className" class="form-input" placeholder="e.g. B.Tech CSE" required />
+            </div>
+            <div class="form-group">
+              <label for="section" class="form-label">Section <span class="required">*</span></label>
+              <input type="text" id="section" class="form-input" placeholder="A / B / C" required />
+            </div>
+            <div class="form-group">
+              <label for="semester" class="form-label">Semester <span class="required">*</span></label>
+              <input type="text" id="semester" class="form-input" placeholder="1st / 2nd / 3rd" required />
+            </div>
+            <div class="form-group">
+              <label for="attendance" class="form-label">Attendance (%) <span class="required">*</span></label>
+              <input type="number" id="attendance" class="form-input" min="0" max="100" placeholder="85" required />
+            </div>
+            <div class="form-group">
+              <label for="photo" class="form-label">Student Photo</label>
+              <input type="file" id="photo" class="form-input" accept="image/*" />
+            </div>
+            <div class="form-group full-width">
+              <label for="subjects" class="form-label">Subjects <span class="required">*</span></label>
+              <input type="text" id="subjects" class="form-input" placeholder="Physics, Chemistry, Mathematics" required />
+            </div>
+          </div>
+
+          <div class="photo-preview-wrap">
+            <img id="photoPreview" alt="Student preview" />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Student</button>
+            <button type="button" id="resetFormBtn" class="btn btn-secondary"><i class="fas fa-undo"></i> Reset</button>
+          </div>
+
+          <div id="formMessage" class="alert d-none" role="alert"></div>
+        </form>
+      </section>
+
+      <!-- List Panel -->
+      <section class="panel list-panel" data-aos="fade-left">
+        <div class="panel-header">
+          <h2 class="panel-title">Student Records</h2>
+          <div class="search-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input type="search" id="searchInput" class="form-input search-input" placeholder="Search students..." />
+          </div>
+        </div>
+
+        <div id="studentList" class="student-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer" data-aos="fade-up">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3><i class="fas fa-graduation-cap"></i> B.Tech Portal</h3>
+        <p>Smart B.Tech Student Academic Portal — A comprehensive solution for managing student records, results, and academic performance.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="student-management.html">Students</a></li>
+          <li><a href="marks-management.html">Marks</a></li>
+          <li><a href="charts.html">Analytics</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="result-card.html">Result Card</a></li>
+          <li><a href="search-system.html">Search</a></li>
+          <li><a href="qr-code.html">QR Code</a></li>
+          <li><a href="pdf-export.html">PDF Export</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="firebase.html">Firebase Setup</a></li>
+          <li><a href="print-result.html">Print</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Smart B.Tech Student Portal. All rights reserved. Built with <i class="fas fa-heart" style="color:#dc2626"></i> for education.
+    </div>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/portal.js"></script>
+  <script src="assets/js/student-management.js"></script>
+</body>
+</html>

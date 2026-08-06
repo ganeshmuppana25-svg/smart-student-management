@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Result Management System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #333;
+      line-height: 1.5;
+    }
+
+    h1, h2 {
+      color: #2c3e50;
+    }
+
+    .main-box {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      max-width: 700px;
+      margin: 0 auto 20px auto;
+    }
+
+    form {
+      background: #f9fbfd;
+      padding: 20px;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 100%;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+      border: 1px solid #dce6f1;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 10px;
+      box-sizing: border-box;
+      border: 1px solid #cfd8e3;
+      border-radius: 6px;
+    }
+
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      margin-right: 5px;
+      border-radius: 6px;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    .student-card {
+      background: #ffffff;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      box-sizing: border-box;
+      border: 1px solid #e3e8ee;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .actions button {
+      padding: 6px 10px;
+      font-size: 14px;
+      margin-right: 0;
+    }
+
+    .actions .delete-btn {
+      background-color: #e74c3c;
+    }
+
+    .actions .delete-btn:hover {
+      background-color: #c0392b;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        margin: 10px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+      }
+
+      .main-box {
+        padding: 14px;
+      }
+
+      form,
+      .student-card {
+        padding: 15px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .actions button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-box">
+    <h1>Student Result Management System</h1>
+
+      <h2>Add Student</h2>
+    <form id="studentForm">
+      <input type="text" id="name" placeholder="Student Name">
+      <input type="number" id="java" placeholder="Java">
+      <input type="number" id="ads" placeholder="ADS">
+      <input type="number" id="python" placeholder="Python">
+      <input type="number" id="dbms" placeholder="DBMS">
+      <button type="submit">Add Student</button>
+    </form>
+
+    <h2>Student Records</h2>
+    <input type="text" id="searchInput" placeholder="Search by name">
+    <div id="recordList">
+      <p>No records yet.</p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("studentForm");
+    const recordList = document.getElementById("recordList");
+    const searchInput = document.getElementById("searchInput");
+
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+    let editingIndex = null;
+
+    function calculateResult(java, ads, python, dbms) {
+      const total = java + ads + python + dbms;
+      const percentage = (total / 400) * 100;
+      let grade = "F";
+
+      if (percentage >= 90) {
+        grade = "A";
+      } else if (percentage >= 75) {
+        grade = "B";
+      } else if (percentage >= 60) {
+        grade = "C";
+      } else if (percentage >= 40) {
+        grade = "D";
+      }
+
+      return {
+        total,
+        percentage: percentage.toFixed(2),
+        grade
+      };
+    }
+
+    function renderStudents() {
+      recordList.innerHTML = "";
+
+      const searchTerm = searchInput.value.toLowerCase();
+
+      const filteredStudents = students.filter(function (student) {
+        return student.name.toLowerCase().includes(searchTerm);
+      });
+
+      if (filteredStudents.length === 0) {
+        recordList.innerHTML = "<p>No records yet.</p>";
+        return;
+      }
+
+      filteredStudents.forEach(function (student, index) {
+        const card = document.createElement("div");
+        card.className = "student-card";
+
+        card.innerHTML = `
+          <h3>${student.name}</h3>
+              <p>Java: ${student.java}</p>
+              <p>ADS: ${student.ads}</p>
+              <p>Python: ${student.python}</p>
+              <p>DBMS: ${student.dbms}</p>
+          <p>Total: ${student.total}</p>
+          <p>Percentage: ${student.percentage}%</p>
+          <p>Grade: ${student.grade}</p>
+          <div class="actions">
+            <button onclick="editStudent(${index})">Edit</button>
+            <button class="delete-btn" onclick="deleteStudent(${index})">Delete</button>
+          </div>
+        `;
+
+        recordList.appendChild(card);
+      });
+    }
+
+    function saveStudents() {
+      localStorage.setItem("students", JSON.stringify(students));
+    }
+
+    function editStudent(index) {
+      const student = students[index];
+      document.getElementById("name").value = student.name;
+      document.getElementById("java").value = student.java;
+      document.getElementById("ads").value = student.ads;
+      document.getElementById("python").value = student.python;
+      document.getElementById("dbms").value = student.dbms;
+
+      editingIndex = index;
+      form.querySelector("button").textContent = "Update Student";
+    }
+
+    function deleteStudent(index) {
+      students.splice(index, 1);
+      saveStudents();
+      renderStudents();
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const java = Number(document.getElementById("java").value);
+      const ads = Number(document.getElementById("ads").value);
+      const python = Number(document.getElementById("python").value);
+      const dbms = Number(document.getElementById("dbms").value);
+
+      const result = calculateResult(java, ads, python, dbms);
+
+      if (editingIndex !== null) {
+        students[editingIndex] = {
+          ...students[editingIndex],
+          name,
+          java,
+          ads,
+          python,
+          dbms,
+          total: result.total,
+          percentage: result.percentage,
+          grade: result.grade
+        };
+        editingIndex = null;
+      } else {
+        students.push({
+          name,
+          java,
+          ads,
+          python,
+          dbms,
+          total: result.total,
+          percentage: result.percentage,
+          grade: result.grade
+        });
+      }
+
+      saveStudents();
+      renderStudents();
+      form.reset();
+      form.querySelector("button").textContent = "Add Student";
+    });
+
+    searchInput.addEventListener("input", renderStudents);
+
+    renderStudents();
+  </script>
+</body>
+</html>

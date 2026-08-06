@@ -1,0 +1,28 @@
+/* ============================================================
+   🖨️ PRINT RESULT PAGE
+   ============================================================ */
+
+.print-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.card-panel .report-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  background: var(--surface);
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #printableCard, #printableCard * { visibility: visible; }
+  #printableCard { position: absolute; left: 0; top: 0; width: 100%; }
+  .glass-navbar, .page-header, .app-footer, .back-to-top { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  .print-layout { grid-template-columns: 1fr; }
+}
